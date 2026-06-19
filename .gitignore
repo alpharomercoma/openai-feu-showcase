@@ -1,0 +1,54 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ---- Virtual environments ----
+.venv/
+venv/
+env/
+ENV/
+
+# ---- CAD generated artifacts ----
+# Hidden GLB viewer caches written alongside .step/.stp parts (e.g. .part.step.glb)
+.*.glb
+# Snapshot / render output directories produced by the CAD viewer
+render/
+# ...but keep vendored skill source (the cad-viewer ships a src/.../render/ dir)
+!.agents/**/render/
+!.agents/**/render/**
+# Native viewer caches
+*.3mf.glb
+
+# Tracked on purpose: *.step / *.stp parts and their *.py sources are the
+# primary deliverables, so they are intentionally NOT ignored here.
+
+# ---- OS files ----
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ---- Editor / IDE ----
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.code-workspace
+
+# ---- Logs & temp ----
+*.log
+*.tmp

@@ -1,0 +1,11 @@
+{
+  "input": "mech-engr/centered-block/centered_block.step",
+  "mode": "view",
+  "outputs": [
+    { "path": "mech-engr/centered-block/render/iso.png", "camera": "iso" },
+    { "path": "mech-engr/centered-block/render/iso_opposite.png", "camera": { "direction": [-1, 1, -0.8] } },
+    { "path": "mech-engr/centered-block/render/top_ortho.png", "camera": "top" },
+    { "path": "mech-engr/centered-block/render/front_ortho.png", "camera": "front" }
+  ],
+  "render": { "viewLabels": true, "padding": 0.12, "sizeProfile": "diagnostic" }
+}
