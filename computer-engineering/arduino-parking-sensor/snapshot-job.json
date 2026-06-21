@@ -1,0 +1,10 @@
+{
+  "input": "computer-engineering/arduino-parking-sensor/arduino_parking_sensor.step",
+  "mode": "view",
+  "outputs": [
+    { "path": "computer-engineering/arduino-parking-sensor/render/iso.png", "camera": "iso" },
+    { "path": "computer-engineering/arduino-parking-sensor/render/top.png", "camera": "top" },
+    { "path": "computer-engineering/arduino-parking-sensor/render/front.png", "camera": "front" }
+  ],
+  "render": { "viewLabels": true, "padding": 0.1, "sizeProfile": "assembly" }
+}
