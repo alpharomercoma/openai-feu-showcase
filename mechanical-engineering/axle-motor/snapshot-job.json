@@ -1,0 +1,19 @@
+{
+  "input": "mechanical-engineering/axle-motor/axle_motor.step",
+  "mode": "view",
+  "outputs": [
+    { "path": "mechanical-engineering/axle-motor/render/iso.png", "camera": "iso" },
+    { "path": "mechanical-engineering/axle-motor/render/front.png", "camera": "front" },
+    { "path": "mechanical-engineering/axle-motor/render/right.png", "camera": "right" },
+    { "path": "mechanical-engineering/axle-motor/render/top.png", "camera": "top" },
+    {
+      "path": "mechanical-engineering/axle-motor/render/exploded_iso.png",
+      "camera": "iso",
+      "display": {
+        "projection": "orthographic",
+        "exploded": { "enabled": true, "axis": "x", "spacing": 1.9 }
+      }
+    }
+  ],
+  "render": { "viewLabels": true, "padding": 0.14, "sizeProfile": "assembly" }
+}

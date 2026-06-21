@@ -1,0 +1,12 @@
+{
+  "input": "mechanical-engineering/car-axle-motor/car_axle_motor.step",
+  "mode": "view",
+  "outputs": [
+    { "path": "mechanical-engineering/car-axle-motor/render/iso.png", "camera": "iso" },
+    { "path": "mechanical-engineering/car-axle-motor/render/front.png", "camera": "front" },
+    { "path": "mechanical-engineering/car-axle-motor/render/top.png", "camera": "top" },
+    { "path": "mechanical-engineering/car-axle-motor/render/exploded_iso.png", "camera": "iso", "params": { "explode": 1.0 } },
+    { "path": "mechanical-engineering/car-axle-motor/render/exploded_top.png", "camera": "top", "params": { "explode": 1.0 } }
+  ],
+  "render": { "viewLabels": true, "padding": 0.12, "sizeProfile": "assembly" }
+}

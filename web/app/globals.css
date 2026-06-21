@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* ---------------------------------------------------------------------------
+   FEU Tech brand system — 60 / 30 / 10
+   60% white surfaces · 30% green structure · 10% gold accent
+   Official FEU Tech palette: green #009900, gold #ffc20e, gray #818181
+--------------------------------------------------------------------------- */
+@theme {
+  /* Neutrals (the 60%) */
+  --color-surface: #ffffff;
+  --color-surface-2: #f5f8f5;
+  --color-ink: #16201a;
+  --color-muted: #5d6b62;
+  --color-border: #e3e9e4;
+
+  /* Green (the 30%) */
+  --color-brand-green: #009900;
+  --color-brand-green-strong: #007a00;
+  --color-brand-green-soft: #e9f6e9;
+
+  /* Gold (the 10%) */
+  --color-brand-gold: #ffc20e;
+  --color-brand-gold-strong: #d99e00;
+  --color-brand-gold-soft: #fff6da;
+
+  /* Fonts (bound to next/font variables set on <html>) */
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* Console layout metrics */
+  --topbar-h: 3.75rem;
+  --sidebar-w: 16.5rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: var(--color-brand-gold);
+    color: var(--color-ink);
+  }
+  /* Honour reduced-motion globally for animations/transitions */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* model-viewer streaming progress bar */
+  .mv-progress {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--color-brand-gold);
+    transform-origin: left;
+    transition: transform 0.2s;
+  }
+
+  /* shiki code surface */
+  .code-shell pre {
+    margin: 0;
+    padding: 1.1rem 1.25rem;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    line-height: 1.6;
+    background: #0d1f14 !important;
+  }
+  .code-shell code {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Brand-scoped prose for rendered SPEC.md */
+.prose-feu {
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-headings: var(--color-brand-green-strong);
+  --tw-prose-links: var(--color-brand-green-strong);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-bullets: var(--color-brand-green);
+  --tw-prose-quotes: var(--color-muted);
+  --tw-prose-quote-borders: var(--color-brand-gold);
+  --tw-prose-th-borders: var(--color-border);
+  --tw-prose-td-borders: var(--color-border);
+  --tw-prose-counters: var(--color-brand-green-strong);
+  max-width: none;
+}
+.prose-feu :where(code):not(pre code) {
+  background: var(--color-brand-green-soft);
+  color: var(--color-brand-green-strong);
+  padding: 0.15em 0.4em;
+  border-radius: 0.3rem;
+  font-size: 0.85em;
+  font-weight: 500;
+}
+.prose-feu :where(pre) {
+  background: #0d1f14;
+  border-radius: 0.6rem;
+}
+.prose-feu :where(table) {
+  font-size: 0.9em;
+}
+.prose-feu :where(thead th) {
+  background: var(--color-surface-2);
+}
+.prose-feu :where(pre) {
+  overflow-x: auto;
+}
+.prose-feu :where(p, li, h1, h2, h3, h4) {
+  overflow-wrap: anywhere;
+}
+
+/* Responsive safety: media never forces horizontal page scroll */
+model-viewer,
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
